@@ -10,7 +10,9 @@ Setiap halaman tersedia dalam PNG dan SVG yang dapat diedit
 5. Koleksi
 6. Pengaturan
 
-Gambar dan area logo masih berupa placeholder
+Gambar produk masih berupa placeholder
+Logo asli dipakai pada Login, Registrasi, dan Katalog tanpa mengubah proporsi
+Status bar HP tidak ditampilkan
 Navigasi bawah hanya ditampilkan pada Katalog, Koleksi, dan Pengaturan
 Halaman Detail tidak menggunakan navigasi bawah
 Koleksi dapat dihapus dengan menggeser item ke kiri
