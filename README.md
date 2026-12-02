@@ -1,6 +1,6 @@
 # Living Spaces
 
-Aplikasi katalog dan inspirasi dekorasi interior untuk proyek akhir mata kuliah Aplikasi Mobile dan Praktikum Aplikasi Mobile Universitas Andalas
+Aplikasi katalog dan inspirasi dekorasi interior untuk proyek akhir mata kuliah Aplikasi Mobile dan Praktikum Aplikasi Mobile
 
 **Habibi Putra Rizqullah**
 
