@@ -1,33 +1,51 @@
 # Living Spaces
 
-Katalog dan inspirasi dekorasi interior serta koleksi pribadi untuk proyek Aplikasi Mobile dan Praktikum Aplikasi Mobile, S1 Informatika Universitas Andalas.
+Aplikasi katalog dan inspirasi dekorasi interior untuk proyek akhir mata kuliah Aplikasi Mobile dan Praktikum Aplikasi Mobile, S1 Informatika Universitas Andalas.
+
+**Habibi Putra Rizqullah · 2411531001**
+
+## Tentang aplikasi
+
+Living Spaces menampilkan katalog dekorasi dari DummyJSON dan memungkinkan pengguna menyimpan produk ke koleksi pribadi. Aplikasi ini tidak menyediakan fitur pembelian atau pembayaran.
+
+## Fitur yang direncanakan
+
+- Registrasi dan login dengan email serta kata sandi.
+- Katalog dan detail dekorasi.
+- Simpan, lihat, dan hapus koleksi pribadi.
+- Pilihan tema terang atau gelap.
+- Logout.
+
+## Teknologi
+
+Flutter dan Dart, Firebase Authentication, HTTP, Provider, SQLite (sqflite), dan SharedPreferences.
+
+## API
+
+https://dummyjson.com/products/category/home-decoration
+
+## Struktur folder
+
+```text
+assets/branding/    Logo dan ikon aplikasi
+assets/fonts/      Font aplikasi
+docs/requirements/ Kebutuhan aplikasi
+docs/diagrams/     Diagram perancangan
+docs/design/       Design system dan rancangan antarmuka
+lib/               Kode aplikasi
+test/              Pengujian
+```
+
+## Progres
+
+Tahap saat ini: penataan repository dan pengumpulan dokumen perancangan untuk Milestone 2. Implementasi Flutter belum dimulai.
+
+## Identitas aplikasi
 
 - Nama launcher: Living Spaces 1001
-- Proyek Flutter: `living_spaces_1001`
+- Nama proyek: `living_spaces_1001`
 - Application ID: `dev.appmob.habibi.living_spaces_1001`
-- API: https://dummyjson.com/products/category/home-decoration
 
-## Status
+## Penggunaan AI
 
-Tahap perancangan. Aplikasi Flutter, autentikasi, pengujian, dan APK belum dibuat. Repository memuat aset asli, diagram, ringkasan kebutuhan, dan design system. Wireframe menunggu persetujuan sebelum mockup.
-
-## Struktur
-
-- `assets/branding/`: enam variasi logo asli dan ikon PNG.
-- `assets/fonts/`: tempat font Inter lokal, belum disertakan.
-- `docs/requirements/`: ringkasan kebutuhan.
-- `docs/diagrams/`: ERD, use case, activity, architecture, dan user flow.
-- `docs/design/`: design system, wireframe, mockup, dan prototype.
-- `lib/`, `test/`: tempat implementasi dan pengujian berikutnya.
-
-## Cakupan
-
-Registrasi/login Firebase email-password, katalog REST API, detail dekorasi, koleksi SQLite per UID tanpa duplikasi, tema dengan SharedPreferences, dan logout. Dua ChangeNotifier: CollectionProvider dan ThemeProvider. Tidak ada transaksi atau fitur belanja.
-
-## Dokumen dan integritas
-
-Paket sumber hanya menyertakan ringkasan kebutuhan, bukan PDF ketentuan, PRD lengkap, atau modul praktikum 1–10. Kesesuaian dengan dokumen lengkap belum diverifikasi. Diagram dan logo dipertahankan dari paket sumber. ERD tersedia sebagai PNG saja.
-
-Penataan repository dan wireframe dibantu ChatGPT/Codex. Commit mencerminkan pekerjaan aktual, tanpa pemalsuan tanggal. Target 15 commit dalam tiga minggu tidak dapat dipenuhi sekaligus melalui penataan ini.
-
-Jangan commit password, keystore, key.properties, atau kredensial rahasia. Gunakan Firebase milik sendiri pada tahap implementasi.
+ChatGPT/Codex digunakan untuk membantu penataan repository dan penyusunan rancangan awal. Hasilnya perlu ditinjau dan disesuaikan selama pengerjaan proyek.
