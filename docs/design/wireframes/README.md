@@ -11,7 +11,7 @@ Setiap halaman tersedia dalam PNG dan SVG yang dapat diedit
 6. Pengaturan
 
 Gambar produk masih berupa placeholder
-Logo asli dipakai pada Login, Registrasi, dan Katalog tanpa mengubah proporsi
+Logo asli ditampilkan dalam grayscale pada Login, Registrasi, dan Katalog tanpa mengubah proporsi
 Status bar HP tidak ditampilkan
 Navigasi bawah hanya ditampilkan pada Katalog, Koleksi, dan Pengaturan
 Halaman Detail tidak menggunakan navigasi bawah
@@ -23,3 +23,5 @@ State loading, kosong, error, dan validasi akan ditangani pada implementasi
 
 Status rancangan menunggu persetujuan sebelum dilanjutkan ke mockup
 Penyusunan wireframe dibantu ChatGPT/Codex
+
+[PDF wireframe](Living_Spaces_Wireframe.pdf)
