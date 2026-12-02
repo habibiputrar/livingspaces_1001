@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="610" viewBox="0 0 1210 610"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" fill="#000"/></marker></defs><g font-family="Arial, Liberation Sans, sans-serif" fill="#000" font-size="16">
+<text x="147" y="38" text-anchor="middle" font-size="17" font-weight="bold">Antarmuka Flutter</text>
+<text x="455" y="38" text-anchor="middle" font-size="17" font-weight="bold">State management</text>
+<text x="765" y="38" text-anchor="middle" font-size="17" font-weight="bold">Service</text>
+<text x="1070" y="38" text-anchor="middle" font-size="17" font-weight="bold">Sumber data</text>
+<path d="M30 52 H1180" stroke="#000" stroke-width="1"/>
+<polyline points="265,126 650,126" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="880,126 960,126" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="265,258 340,258" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="570,258 650,258" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="880,258 960,258" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="265,393 650,393" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="880,393 960,393" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="265,528 340,528" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="570,528 960,528" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="148,167 148,192 455,192 455,220" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="30" y="85" width="235" height="82" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="147.5" y="109.0" text-anchor="middle" font-size="16" font-weight="bold">Login, Registrasi, Pengaturan</text>
+<text x="147.5" y="131.0" text-anchor="middle" font-size="14">AuthGate</text>
+<text x="147.5" y="153.0" text-anchor="middle" font-size="14">(authStateChanges)</text>
+<rect x="30" y="220" width="235" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="147.5" y="252.0" text-anchor="middle" font-size="16" font-weight="bold">Detail dekorasi</text>
+<text x="147.5" y="274.0" text-anchor="middle" font-size="14">Koleksi</text>
+<rect x="30" y="355" width="235" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="147.5" y="387.0" text-anchor="middle" font-size="16" font-weight="bold">Katalog</text>
+<text x="147.5" y="409.0" text-anchor="middle" font-size="14">(FutureBuilder)</text>
+<rect x="30" y="490" width="235" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="147.5" y="522.0" text-anchor="middle" font-size="16" font-weight="bold">Pengaturan</text>
+<text x="147.5" y="544.0" text-anchor="middle" font-size="14">MaterialApp</text>
+<rect x="340" y="220" width="230" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="455.0" y="252.0" text-anchor="middle" font-size="16" font-weight="bold">CollectionProvider</text>
+<text x="455.0" y="274.0" text-anchor="middle" font-size="14">(ChangeNotifier)</text>
+<rect x="340" y="490" width="230" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="455.0" y="522.0" text-anchor="middle" font-size="16" font-weight="bold">ThemeProvider</text>
+<text x="455.0" y="544.0" text-anchor="middle" font-size="14">(ChangeNotifier)</text>
+<rect x="650" y="85" width="230" height="82" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="765.0" y="120.0" text-anchor="middle" font-size="16" font-weight="bold">AuthService</text>
+<text x="765.0" y="142.0" text-anchor="middle" font-size="14">(login, register, logout)</text>
+<rect x="650" y="220" width="230" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="765.0" y="252.0" text-anchor="middle" font-size="16" font-weight="bold">CollectionDatabase</text>
+<text x="765.0" y="274.0" text-anchor="middle" font-size="14">(tambah, tampil, hapus)</text>
+<rect x="650" y="355" width="230" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="765.0" y="387.0" text-anchor="middle" font-size="16" font-weight="bold">ProductService</text>
+<text x="765.0" y="409.0" text-anchor="middle" font-size="14">(HTTP GET, fromJson)</text>
+<rect x="960" y="85" width="220" height="82" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="1070.0" y="120.0" text-anchor="middle" font-size="16" font-weight="bold">Firebase Authentication</text>
+<text x="1070.0" y="142.0" text-anchor="middle" font-size="14">(email/password)</text>
+<rect x="960" y="220" width="220" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="1070.0" y="252.0" text-anchor="middle" font-size="16" font-weight="bold">SQLite</text>
+<text x="1070.0" y="274.0" text-anchor="middle" font-size="14">Tabel collections</text>
+<rect x="960" y="355" width="220" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="1070.0" y="387.0" text-anchor="middle" font-size="16" font-weight="bold">DummyJSON</text>
+<text x="1070.0" y="409.0" text-anchor="middle" font-size="14">REST API</text>
+<rect x="960" y="490" width="220" height="76" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="1070.0" y="522.0" text-anchor="middle" font-size="16" font-weight="bold">SharedPreferences</text>
+<text x="1070.0" y="544.0" text-anchor="middle" font-size="14">is_dark (boolean)</text>
+<text x="300" y="184" text-anchor="middle" font-size="13">UID aktif</text>
+</g></svg>

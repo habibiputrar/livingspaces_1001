@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" fill="#000"/></marker></defs><g font-family="Arial, Liberation Sans, sans-serif" font-size="15" fill="#000">
+<polyline points="520,56 520,78" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="440,123 270,123" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="520,168 520,222" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="132,146 132,208" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="210,208 210,146" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="270,137 345,137 345,250 410,250" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="270,242 310,242 310,268 410,268" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<polyline points="450,278 450,310 180,310 180,350" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="520,278 520,350" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="590,278 590,310 860,310 860,350" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="180,406 180,480 290,480 290,500" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="520,406 520,480 410,480 410,500" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="860,406 860,500" fill="none" stroke="#000" stroke-width="1.35" marker-end="url(#a)"/>
+<rect x="438" y="20" width="164" height="36" rx="18" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="520.0" y="43.0" text-anchor="middle" font-size="15">Buka aplikasi</text>
+<polygon points="520.0,78 600,123.0 520.0,168 440,123.0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="520.0" y="118.5" text-anchor="middle" font-size="15">Sesi login</text>
+<text x="520.0" y="137.5" text-anchor="middle" font-size="13">aktif?</text>
+<rect x="70" y="100" width="200" height="46" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="170.0" y="128.0" text-anchor="middle" font-size="15">Login</text>
+<rect x="70" y="208" width="200" height="46" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="170.0" y="236.0" text-anchor="middle" font-size="15">Registrasi</text>
+<rect x="410" y="222" width="220" height="56" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="520.0" y="245.5" text-anchor="middle" font-size="15">Navigasi utama</text>
+<text x="520.0" y="264.5" text-anchor="middle" font-size="13">(Katalog sebagai halaman awal)</text>
+<rect x="70" y="350" width="220" height="56" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="180.0" y="373.5" text-anchor="middle" font-size="15">Katalog</text>
+<text x="180.0" y="392.5" text-anchor="middle" font-size="13">Lihat daftar dekorasi</text>
+<rect x="410" y="350" width="220" height="56" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="520.0" y="373.5" text-anchor="middle" font-size="15">Koleksi</text>
+<text x="520.0" y="392.5" text-anchor="middle" font-size="13">Lihat / hapus item tersimpan</text>
+<rect x="750" y="350" width="220" height="56" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="860.0" y="373.5" text-anchor="middle" font-size="15">Pengaturan</text>
+<text x="860.0" y="392.5" text-anchor="middle" font-size="13">Tema terang / gelap</text>
+<rect x="240" y="500" width="220" height="65" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="350.0" y="528.0" text-anchor="middle" font-size="15">Detail dekorasi</text>
+<text x="350.0" y="547.0" text-anchor="middle" font-size="13">Simpan / hapus koleksi</text>
+<rect x="750" y="500" width="220" height="65" rx="0" fill="#fff" stroke="#000" stroke-width="1.35"/>
+<text x="860.0" y="528.0" text-anchor="middle" font-size="15">Login</text>
+<text x="860.0" y="547.0" text-anchor="middle" font-size="13">(sesi berakhir)</text>
+<text x="355" y="113" font-size="13" text-anchor="middle">Tidak</text>
+<text x="538" y="192" font-size="13" text-anchor="middle">Ya</text>
+<text x="117" y="178" font-size="13" text-anchor="end">Daftar</text>
+<text x="225" y="174" font-size="13" text-anchor="start">Kembali</text>
+<text x="355" y="198" font-size="13" text-anchor="start">Login berhasil</text>
+<text x="350" y="288" font-size="13" text-anchor="middle">Daftar berhasil</text>
+<text x="190" y="455" font-size="13" text-anchor="start">Pilih / kembali</text>
+<text x="510" y="455" font-size="13" text-anchor="end">Pilih / kembali</text>
+<text x="873" y="455" font-size="13" text-anchor="start">Keluar</text>
+</g></svg>
