@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/theme_provider.dart';
 
 import '../services/product_service.dart';
 import 'catalog_screen.dart';
@@ -6,9 +9,10 @@ import 'collection_screen.dart';
 import 'settings_screen.dart';
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, required this.onSignOut});
+  const MainShell({super.key, required this.onSignOut, this.email});
 
   final Future<void> Function() onSignOut;
+  final String? email;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -24,9 +28,12 @@ class _MainShellState extends State<MainShell> {
       child: IndexedStack(
         index: _tab,
         children: [
-          CatalogScreen(loadProducts: const ProductService().fetchProducts),
+          CatalogScreen(
+            loadProducts: const ProductService().fetchProducts,
+            grid: context.watch<ThemeProvider>().grid,
+          ),
           const CollectionScreen(),
-          SettingsScreen(onSignOut: widget.onSignOut),
+          SettingsScreen(onSignOut: widget.onSignOut, email: widget.email),
         ],
       ),
     ),

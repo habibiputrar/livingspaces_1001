@@ -118,6 +118,7 @@ class _AuthGateState extends State<AuthGate> {
       return _AccountSession(
         key: ValueKey(user.uid),
         uid: user.uid,
+        email: user.email,
         store: _store,
         signOut: widget.auth.signOut,
       );
@@ -129,11 +130,13 @@ class _AccountSession extends StatefulWidget {
   const _AccountSession({
     super.key,
     required this.uid,
+    required this.email,
     required this.store,
     required this.signOut,
   });
 
   final String uid;
+  final String? email;
   final CollectionStore store;
   final Future<void> Function() signOut;
 
@@ -156,7 +159,8 @@ class _AccountSessionState extends State<_AccountSession> {
           child: Navigator(
             key: _navigator,
             onGenerateRoute: (_) => MaterialPageRoute<void>(
-              builder: (_) => MainShell(onSignOut: widget.signOut),
+              builder: (_) =>
+                  MainShell(onSignOut: widget.signOut, email: widget.email),
             ),
           ),
         ),

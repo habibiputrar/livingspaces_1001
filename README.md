@@ -12,6 +12,10 @@ NIM 2411531001
 - Katalog DummyJSON, detail dekorasi, dan transisi Hero.
 - Koleksi lokal SQLite per akun, dengan tombol simpan/hapus dan gestur geser ke kiri.
 - Tema terang dan gelap yang tersimpan, serta logout.
+- Pencarian dekorasi dan furnitur, jumlah hasil, serta pilihan grid/list yang tersimpan.
+- Tambah, ubah, dan hapus item katalog melalui simulasi API.
+- Informasi akun, jumlah koleksi, dan hapus seluruh koleksi akun aktif dengan konfirmasi.
+- Catatan koleksi, penghitung penggunaan dekorasi, dan urutan terbaru/nama yang tersimpan. SQLite versi 2 memigrasikan koleksi lama tanpa menghapusnya.
 
 Nama proyek Flutter adalah `living_spaces_1001`. Nama launcher **Living Spaces** dan application ID Android `dev.appmob.habibi.living_spaces_1001`.
 
@@ -53,7 +57,9 @@ Untuk APK release yang bisa dipasang, gunakan keystore milikmu. Buat `android/ke
 - `docs/` memuat ringkasan kebutuhan, diagram, dan rancangan.
 - `test/` memuat unit test dan widget test.
 
-Endpoint katalog adalah `https://dummyjson.com/products/category/home-decoration`. Katalog dan gambar membutuhkan koneksi internet. Koleksi dan tema tersimpan di perangkat.
+Perluasan fitur mengikuti permintaan pengguna setelah implementasi awal. Katalog menggabungkan kategori `home-decoration` dan `furniture`. Pencarian menyaring nama dan deskripsi dari kedua kategori. DummyJSON menyimulasikan POST/PUT/DELETE, sehingga perubahan katalog berlaku selama sesi halaman dan kembali ke data server saat aplikasi dimulai ulang. Item tambahan memakai ID lokal unik agar respons ID simulasi berulang tidak menimpa item lain. Koleksi yang disimpan ke SQLite tetap persisten.
+
+Endpoint katalog awal adalah `https://dummyjson.com/products/category/home-decoration`. Katalog dan gambar membutuhkan koneksi internet. Koleksi dan tema tersimpan di perangkat.
 
 ## Penggunaan AI
 

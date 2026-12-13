@@ -14,10 +14,12 @@ void main() {
     expect(theme.mode, ThemeMode.light);
 
     expect(await theme.setDark(true), isTrue);
+    expect(await theme.setGrid(false), isTrue);
     await preferences.reload();
     final restored = ThemeProvider(preferences);
     addTearDown(restored.dispose);
     expect(restored.mode, ThemeMode.dark);
+    expect(restored.grid, isFalse);
     expect(preferences.getBool('is_dark'), isTrue);
   });
 }
