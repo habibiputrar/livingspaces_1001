@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/product.dart';
 import '../providers/collection_provider.dart';
+import '../providers/theme_provider.dart';
 import '../widgets/content_widgets.dart';
 import 'detail_screen.dart';
 
@@ -12,7 +13,13 @@ class CollectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final collection = context.watch<CollectionProvider>();
-    final items = collection.items;
+    final settings = context.watch<ThemeProvider>();
+    final items = [...collection.items];
+    if (settings.sortByName) {
+      items.sort(
+        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+      );
+    }
     final theme = Theme.of(context);
     return CustomScrollView(
       key: const PageStorageKey('collection'),
@@ -117,7 +124,86 @@ class _CollectionTile extends StatelessWidget {
             child: ProductPhoto(url: product.thumbnail, heroTag: heroTag),
           ),
           title: Text(product.title),
-          subtitle: const Text('Lihat detail'),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                collection.note(product.id).isEmpty
+                    ? 'Belum ada catatan'
+                    : collection.note(product.id),
+              ),
+              Text('Digunakan ${collection.useCount(product.id)} kali'),
+              Wrap(
+                children: [
+                  TextButton(
+                    onPressed: collection.busy(product.id)
+                        ? null
+                        : () async {
+                            var note = collection.note(product.id);
+                            final result = await showDialog<String>(
+                              context: context,
+                              builder: (context) => AlertDialog(
+                                title: const Text('Catatan dekorasi'),
+                                content: TextFormField(
+                                  initialValue: note,
+                                  maxLines: 3,
+                                  maxLength: 500,
+                                  decoration: const InputDecoration(
+                                    labelText: 'Catatan',
+                                  ),
+                                  onChanged: (value) => note = value,
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Navigator.pop(context),
+                                    child: const Text('Batal'),
+                                  ),
+                                  FilledButton(
+                                    onPressed: () =>
+                                        Navigator.pop(context, note.trim()),
+                                    child: const Text('Simpan'),
+                                  ),
+                                ],
+                              ),
+                            );
+                            if (result == null || !context.mounted) return;
+                            final success = await collection.updateNote(
+                              product.id,
+                              result,
+                            );
+                            if (!success && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Catatan gagal disimpan.'),
+                                ),
+                              );
+                            }
+                          },
+                    child: const Text('Catatan'),
+                  ),
+                  TextButton(
+                    onPressed: collection.busy(product.id)
+                        ? null
+                        : () async {
+                            final success = await collection.incrementUse(
+                              product.id,
+                            );
+                            if (!success && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Jumlah penggunaan gagal disimpan.',
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                    child: const Text('Sudah digunakan'),
+                  ),
+                ],
+              ),
+            ],
+          ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => openProductDetail(context, product, heroTag),
         ),

@@ -10,8 +10,22 @@ class CollectionProvider extends ChangeNotifier {
   final String _uid;
   final Map<int, Product> _items = {};
   final Set<int> _pending = {};
+  final Map<int, (String, int)> _metadata = {};
+  String note(int id) => _metadata[id]?.$1 ?? '';
+  int useCount(int id) => _metadata[id]?.$2 ?? 0;
+
+  Future<bool> updateNote(int id, String value) => _update(id, () async {
+    await _store.updateNote(_uid, id, value);
+    if (!_disposed) _metadata[id] = (value, useCount(id));
+  });
+  Future<bool> incrementUse(int id) => _update(id, () async {
+    await _store.incrementUse(_uid, id);
+    if (!_disposed) _metadata[id] = (note(id), useCount(id) + 1);
+  });
 
   bool _disposed = false;
+  bool _clearing = false;
+  bool get clearing => _clearing;
   bool _loading = false;
   bool _loadFailed = false;
   bool _ready = false;
@@ -22,19 +36,23 @@ class CollectionProvider extends ChangeNotifier {
   bool get ready => _ready;
 
   bool contains(int id) => _items.containsKey(id);
-  bool busy(int id) => _pending.contains(id);
+  bool busy(int id) => _clearing || _pending.contains(id);
 
   Future<void> load() async {
-    if (_disposed || _loading || _pending.isNotEmpty) return;
+    if (_disposed || _loading || _clearing || _pending.isNotEmpty) return;
     _loading = true;
     _loadFailed = false;
     notifyListeners();
     try {
       final items = await _store.load(_uid);
+      final metadata = await _store.metadata(_uid);
       if (_disposed) return;
       _items
         ..clear()
         ..addEntries(items.map((item) => MapEntry(item.id, item)));
+      _metadata
+        ..clear()
+        ..addAll(metadata);
       _ready = true;
     } catch (_) {
       _loadFailed = true;
@@ -60,7 +78,9 @@ class CollectionProvider extends ChangeNotifier {
   });
 
   Future<bool> _update(int id, Future<void> Function() operation) async {
-    if (_disposed || !_ready || _loading || !_pending.add(id)) return false;
+    if (_disposed || !_ready || _loading || _clearing || !_pending.add(id)) {
+      return false;
+    }
     notifyListeners();
     try {
       await operation();
@@ -73,10 +93,31 @@ class CollectionProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> clear() async {
+    if (_disposed || !_ready || _loading || _clearing || _pending.isNotEmpty) {
+      return false;
+    }
+    _clearing = true;
+    notifyListeners();
+    try {
+      await _store.clear(_uid);
+      if (_disposed) return false;
+      _items.clear();
+      _metadata.clear();
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      _clearing = false;
+      if (!_disposed) notifyListeners();
+    }
+  }
+
   @override
   void dispose() {
     _disposed = true;
     _items.clear();
+    _metadata.clear();
     super.dispose();
   }
 }

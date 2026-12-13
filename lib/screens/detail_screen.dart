@@ -55,7 +55,12 @@ class DetailScreen extends StatelessWidget {
           children: [
             SizedBox(
               height: 258,
-              child: ProductPhoto(url: product.thumbnail, heroTag: heroTag),
+              child: GestureDetector(
+                onDoubleTap: enabled && !saved
+                    ? () => _toggle(context, false)
+                    : null,
+                child: ProductPhoto(url: product.thumbnail, heroTag: heroTag),
+              ),
             ),
             const SizedBox(height: 20),
             PageHeading(product.title),

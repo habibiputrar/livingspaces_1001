@@ -7,6 +7,8 @@ import 'package:living_spaces_1001/providers/collection_provider.dart';
 import 'package:living_spaces_1001/screens/collection_screen.dart';
 import 'package:living_spaces_1001/services/collection_store.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:living_spaces_1001/providers/theme_provider.dart';
 
 const product = Product(
   id: 43,
@@ -16,6 +18,54 @@ const product = Product(
 );
 
 void main() {
+  test('notes and usage survive reload and remain isolated by UID', () async {
+    final store = _MemoryStore();
+    final a = CollectionProvider(store, 'a');
+    final b = CollectionProvider(store, 'b');
+    addTearDown(a.dispose);
+    addTearDown(b.dispose);
+    await a.load();
+    await b.load();
+    await a.save(product);
+    await b.save(product);
+    expect(await a.updateNote(product.id, 'Ruang tamu'), isTrue);
+    expect(await a.incrementUse(product.id), isTrue);
+    await a.load();
+    await b.load();
+    expect(a.note(product.id), 'Ruang tamu');
+    expect(a.useCount(product.id), 1);
+    expect(b.note(product.id), '');
+    expect(b.useCount(product.id), 0);
+  });
+
+  test(
+    'clear preserves another account and failed clear keeps state',
+    () async {
+      final store = _MemoryStore();
+      final a = CollectionProvider(store, 'a');
+      final b = CollectionProvider(store, 'b');
+      addTearDown(a.dispose);
+      addTearDown(b.dispose);
+      await a.load();
+      await b.load();
+      await a.save(product);
+      await b.save(product);
+      final write = Completer<void>();
+      store.pendingWrite = write;
+      final clear = a.clear();
+      expect(a.items, [product]);
+      expect(await a.save(product), isFalse);
+      write.completeError(StateError('Disk failed'));
+      expect(await clear, isFalse);
+      expect(a.items, [product]);
+      store.pendingWrite = null;
+      expect(await a.clear(), isTrue);
+      expect(a.items, isEmpty);
+      expect(await store.contains('b', product.id), isTrue);
+      expect(b.items, [product]);
+    },
+  );
+
   testWidgets(
     'swipe keeps the tile after a failed delete and removes it after success',
     (tester) async {
@@ -24,11 +74,18 @@ void main() {
       addTearDown(collection.dispose);
       await collection.load();
       await collection.save(product);
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
+      final settings = ThemeProvider(preferences);
+      addTearDown(settings.dispose);
       await tester.pumpWidget(
         MaterialApp(
           home: ChangeNotifierProvider.value(
             value: collection,
-            child: const Scaffold(body: CollectionScreen()),
+            child: ChangeNotifierProvider.value(
+              value: settings,
+              child: const Scaffold(body: CollectionScreen()),
+            ),
           ),
         ),
       );
@@ -140,6 +197,30 @@ void main() {
 }
 
 class _MemoryStore implements CollectionStore {
+  @override
+  Future<Map<int, (String, int)>> metadata(String uid) async =>
+      Map.of(_metadata[uid] ?? {});
+  @override
+  Future<void> updateNote(String uid, int id, String note) async {
+    await pendingWrite?.future;
+    final account = _metadata.putIfAbsent(uid, () => {});
+    account[id] = (note, account[id]?.$2 ?? 0);
+  }
+
+  @override
+  Future<void> incrementUse(String uid, int id) async {
+    await pendingWrite?.future;
+    final account = _metadata.putIfAbsent(uid, () => {});
+    account[id] = (account[id]?.$1 ?? '', (account[id]?.$2 ?? 0) + 1);
+  }
+
+  @override
+  Future<void> clear(String uid) async {
+    await pendingWrite?.future;
+    _accounts.remove(uid);
+  }
+
+  final _metadata = <String, Map<int, (String, int)>>{};
   final _accounts = <String, Map<int, Product>>{};
   Completer<void>? pendingWrite;
   Completer<void>? pendingLoad;
