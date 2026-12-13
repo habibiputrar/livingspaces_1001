@@ -33,25 +33,38 @@ ThemeData livingSpacesTheme(Brightness brightness) {
   final border = OutlineInputBorder(borderRadius: BorderRadius.circular(10));
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(10));
   return theme.copyWith(
-    textTheme: theme.textTheme.copyWith(
-      headlineSmall: const TextStyle(
-        fontSize: 28,
-        height: 36 / 28,
-        fontWeight: FontWeight.w700,
-      ),
-      titleLarge: const TextStyle(
-        fontSize: 20,
-        height: 28 / 20,
-        fontWeight: FontWeight.w600,
-      ),
-      titleMedium: const TextStyle(
-        fontSize: 16,
-        height: 24 / 16,
-        fontWeight: FontWeight.w500,
-      ),
-      bodyMedium: const TextStyle(fontSize: 14, height: 20 / 14),
-      bodySmall: const TextStyle(fontSize: 12, height: 16 / 12),
-    ),
+    textTheme: theme.textTheme
+        .apply(bodyColor: colors.onSurface, displayColor: colors.onSurface)
+        .copyWith(
+          headlineSmall: TextStyle(
+            color: colors.onSurface,
+            fontSize: 28,
+            height: 36 / 28,
+            fontWeight: FontWeight.w700,
+          ),
+          titleLarge: TextStyle(
+            color: colors.onSurface,
+            fontSize: 20,
+            height: 28 / 20,
+            fontWeight: FontWeight.w600,
+          ),
+          titleMedium: TextStyle(
+            color: colors.onSurface,
+            fontSize: 16,
+            height: 24 / 16,
+            fontWeight: FontWeight.w500,
+          ),
+          bodyMedium: TextStyle(
+            color: colors.onSurface,
+            fontSize: 14,
+            height: 20 / 14,
+          ),
+          bodySmall: TextStyle(
+            color: colors.onSurface,
+            fontSize: 12,
+            height: 16 / 12,
+          ),
+        ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: colors.surface,

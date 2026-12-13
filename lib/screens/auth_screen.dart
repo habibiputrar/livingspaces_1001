@@ -220,6 +220,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                 )
                               : Text(actionLabel),
                         ),
+                        const SizedBox(height: 12),
                         Wrap(
                           alignment: WrapAlignment.center,
                           crossAxisAlignment: WrapCrossAlignment.center,
