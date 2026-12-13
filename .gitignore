@@ -11,6 +11,10 @@ build/
 .env.*
 !.env.example
 android/local.properties
+firebase.local.json
+android/app/google-services.json
+lib/firebase_options.dart
 **/key.properties
 *.jks
 *.keystore
+firebase-debug.log

@@ -1,0 +1,34 @@
+name: living_spaces_1001
+description: Katalog dan inspirasi dekorasi interior.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
+  http: ^1.6.0
+  path: ^1.9.1
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.6
+  sqflite: ^2.4.6
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/logo_vertical.webp
+    - assets/branding/logo_horizontal.webp
+    - assets/branding/logo_inverse.webp
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
