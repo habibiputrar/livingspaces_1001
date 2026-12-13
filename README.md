@@ -1,53 +1,60 @@
 # Living Spaces
 
-Aplikasi katalog dan inspirasi dekorasi interior untuk proyek akhir mata kuliah Aplikasi Mobile dan Praktikum Aplikasi Mobile
+Aplikasi katalog dan inspirasi dekorasi interior untuk proyek akhir mata kuliah Aplikasi Mobile dan Praktikum Aplikasi Mobile.
 
 **Habibi Putra Rizqullah**
 
 NIM 2411531001
 
-## Tentang aplikasi
+## Fitur
 
-Living Spaces menampilkan katalog dekorasi dari DummyJSON dan memungkinkan pengguna menyimpan produk ke koleksi pribadi. Aplikasi ini tidak menyediakan fitur pembelian atau pembayaran
+- Registrasi, login, dan pemulihan sesi dengan Firebase Authentication.
+- Katalog DummyJSON, detail dekorasi, dan transisi Hero.
+- Koleksi lokal SQLite per akun, dengan tombol simpan/hapus dan gestur geser ke kiri.
+- Tema terang dan gelap yang tersimpan, serta logout.
 
-## Fitur yang direncanakan
+Nama proyek Flutter adalah `living_spaces_1001`. Nama launcher **Living Spaces** dan application ID Android `dev.appmob.habibi.living_spaces_1001`.
 
-- Registrasi dan login dengan email serta kata sandi
-- Katalog dan detail dekorasi
-- Simpan, lihat, dan hapus koleksi pribadi
-- Pilihan tema terang atau gelap
-- Logout
+## Menjalankan di Android
 
-## Teknologi
+Siapkan Flutter 3.47 atau yang kompatibel dengan Dart 3.13, lalu jalankan `flutter pub get`.
 
-Flutter dan Dart, Firebase Authentication, HTTP, Provider, SQLite (sqflite), dan SharedPreferences
+1. Daftarkan aplikasi Android dengan application ID di atas pada proyek Firebase milikmu. Aktifkan **Authentication → Sign-in method → Email/Password**.
+2. Ambil nilai konfigurasi client dari `google-services.json` untuk aplikasi Android tersebut. Buat `firebase.local.json` di root proyek dengan pemetaan di bawah.
+3. Jalankan `flutter run --dart-define-from-file=firebase.local.json`.
 
-## API
+| Kunci di `firebase.local.json` | Sumber di `google-services.json` |
+|---|---|
+| `FIREBASE_API_KEY` | `client[].api_key[].current_key` |
+| `FIREBASE_APP_ID` | `client[].client_info.mobilesdk_app_id` |
+| `FIREBASE_MESSAGING_SENDER_ID` | `project_info.project_number` |
+| `FIREBASE_PROJECT_ID` | `project_info.project_id` |
 
-https://dummyjson.com/products/category/home-decoration
+Gunakan objek `client[]` yang nama paketnya cocok dan simpan semua nilai sebagai string JSON. Tanpa konfigurasi, aplikasi membuka form dengan pesan setup dan tombol autentikasi dinonaktifkan. Konfigurasi ini berisi identitas client. Simpan kredensial server, service-account JSON, dan kunci penandatanganan di luar repositori.
 
-## Struktur folder
+Untuk uji lokal, jalankan `firebase emulators:start --only auth --project demo-living-spaces` dengan Firebase CLI. Buka Android Emulator, lalu jalankan `flutter run --dart-define=USE_FIREBASE_AUTH_EMULATOR=true` dari terminal lain. Gunakan akun uji. Opsi tersebut berlaku pada build debug.
 
-```text
-assets/branding/    Logo dan ikon aplikasi
-assets/fonts/      Font aplikasi
-docs/requirements/ Kebutuhan aplikasi
-docs/diagrams/     Diagram perancangan
-docs/design/       Design system dan rancangan antarmuka
-lib/               Kode aplikasi
-test/              Pengujian
+## Pengujian dan build
+
+```sh
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+flutter build apk --debug --dart-define-from-file=firebase.local.json
 ```
 
-## Progres
+Untuk APK release yang bisa dipasang, gunakan keystore milikmu. Buat `android/key.properties` berisi `storeFile`, `storePassword`, `keyAlias`, dan `keyPassword`. Isi `storeFile` dengan path absolut ke keystore atau path relatif terhadap folder `android/`. Jalankan `flutter build apk --release --dart-define-from-file=firebase.local.json`. Tanpa konfigurasi keystore, build release menghasilkan APK tanpa tanda tangan.
 
-Tahap saat ini: penataan repository dan pengumpulan dokumen perancangan untuk Milestone 2. Implementasi Flutter belum dimulai
+## Struktur
 
-## Identitas aplikasi
+- `lib/screens/` memuat layar dan navigasi.
+- `lib/models/`, `lib/services/`, dan `lib/providers/` memuat model, akses data, dan state aplikasi.
+- `assets/` memuat logo serta font Inter.
+- `docs/` memuat ringkasan kebutuhan, diagram, dan rancangan.
+- `test/` memuat unit test dan widget test.
 
-- Nama aplikasi: Living Spaces
-- Nama proyek: `living_spaces_1001`
-- Application ID: `dev.appmob.habibi.living_spaces_1001`
+Endpoint katalog adalah `https://dummyjson.com/products/category/home-decoration`. Katalog dan gambar membutuhkan koneksi internet. Koleksi dan tema tersimpan di perangkat.
 
 ## Penggunaan AI
 
-ChatGPT/Codex digunakan untuk membantu penataan repository dan penyusunan rancangan awal. Hasilnya perlu ditinjau dan disesuaikan selama pengerjaan proyek
+ChatGPT/Codex digunakan untuk membantu penataan repositori, rancangan awal, implementasi Flutter, dan pengujian. Kode serta hasil pengujian perlu dipahami untuk demonstrasi dan ujian.
