@@ -18,3 +18,4 @@ lib/firebase_options.dart
 *.jks
 *.keystore
 firebase-debug.log
+/Living-Spaces-Prompts/
