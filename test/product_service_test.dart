@@ -7,7 +7,7 @@ import 'package:living_spaces_1001/models/product.dart';
 import 'package:living_spaces_1001/services/product_service.dart';
 
 void main() {
-  test('fetches both categories and deduplicates ids', () async {
+  test('fetches all three categories and deduplicates ids', () async {
     final paths = <String>[];
     final client = MockClient((request) async {
       paths.add(request.url.path);
@@ -34,6 +34,7 @@ void main() {
       containsAll([
         '/products/category/home-decoration',
         '/products/category/furniture',
+        '/products/category/kitchen-accessories',
       ]),
     );
   });

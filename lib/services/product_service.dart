@@ -17,6 +17,7 @@ class ProductService {
     final results = await Future.wait([
       _category('home-decoration'),
       _category('furniture'),
+      _category('kitchen-accessories'),
     ]);
     return {
       for (final product in results.expand((items) => items))

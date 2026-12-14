@@ -57,7 +57,7 @@ Untuk APK release yang bisa dipasang, gunakan keystore milikmu. Buat `android/ke
 - `docs/` memuat ringkasan kebutuhan, diagram, dan rancangan.
 - `test/` memuat unit test dan widget test.
 
-Perluasan fitur mengikuti permintaan pengguna setelah implementasi awal. Katalog menggabungkan kategori `home-decoration` dan `furniture`. Pencarian menyaring nama dan deskripsi dari kedua kategori. DummyJSON menyimulasikan POST/PUT/DELETE, sehingga perubahan katalog berlaku selama sesi halaman dan kembali ke data server saat aplikasi dimulai ulang. Item tambahan memakai ID lokal unik agar respons ID simulasi berulang tidak menimpa item lain. Koleksi yang disimpan ke SQLite tetap persisten.
+Perluasan fitur mengikuti permintaan pengguna setelah implementasi awal. Katalog menggabungkan kategori `home-decoration`, `furniture`, dan `kitchen-accessories`. Pencarian menyaring nama dan deskripsi dari ketiga kategori. DummyJSON menyimulasikan POST/PUT/DELETE, sehingga perubahan katalog berlaku selama sesi halaman dan kembali ke data server saat aplikasi dimulai ulang. Item tambahan memakai ID lokal unik agar respons ID simulasi berulang tidak menimpa item lain. Koleksi yang disimpan ke SQLite tetap persisten.
 
 Endpoint katalog awal adalah `https://dummyjson.com/products/category/home-decoration`. Katalog dan gambar membutuhkan koneksi internet. Koleksi dan tema tersimpan di perangkat.
 
